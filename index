@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17251f">
+<meta name="description" content="Plan d'entraînement 10 km — 19 semaines">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Plan 10 km · 2027</title>
+<style>
+:root{color-scheme:light;--ink:#17251f;--muted:#66736c;--paper:#f4f6f2;--card:#fff;--line:#e2e8e1;--accent:#b9e36a;--soft:#edf4e5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--ink);color:#fff;padding:24px 18px 22px;border-radius:0 0 22px 22px}
+.wrap{max-width:760px;margin:auto}header .eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#c5d0c8;font-weight:700}
+h1{font-size:30px;line-height:1.05;margin:8px 0 8px;letter-spacing:-.04em}header p{margin:0;color:#d4ddd6;font-size:14px}
+.stats{display:flex;gap:8px;margin-top:18px}.stat{background:#293a31;border:1px solid #3c5044;padding:9px 12px;border-radius:12px;flex:1}.stat b{display:block;font-size:18px}.stat span{font-size:11px;color:#c5d0c8}
+main{padding:18px 14px 40px}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 2px 14px}.progress{font-size:13px;color:var(--muted)}.reset{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;padding:8px}
+.week{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}.week summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}.week summary::-webkit-details-marker{display:none}.num{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}.wtitle{min-width:0;flex:1}.wtitle strong{display:block;font-size:15px}.wtitle small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.pill{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:4px 8px;color:var(--muted);white-space:nowrap}.chev{color:var(--muted);font-size:18px;transition:transform .2s}.week[open] .chev{transform:rotate(180deg)}
+.sessions{padding:0 14px 14px 64px}.session{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid #edf0ec;font-size:14px}.session input{appearance:none;width:20px;height:20px;border:1.5px solid #b7c2b8;border-radius:6px;margin:1px 0 0;flex-shrink:0;background:#fff}.session input:checked{background:var(--ink);border-color:var(--ink)}.session input:checked:after{content:'✓';display:block;color:#fff;text-align:center;font-size:14px;line-height:18px}.session.done span{text-decoration:line-through;color:#89938c}.foot{margin:20px 4px 0;color:var(--muted);font-size:12px}
+@media(min-width:650px){main{padding-top:24px}.week summary{padding:16px}.sessions{padding-left:70px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Carnet d'entraînement · 2027</div>
+<h1>Objectif 10 km</h1>
+<p>Plan sur 19 semaines · course : 10K Brive, 15 mai</p>
+<div class="stats"><div class="stat"><b>19</b><span>semaines</span></div><div class="stat"><b>35'00</b><span>objectif</span></div><div class="stat"><b id="doneCount">0/</b><span>séances cochées</span></div></div>
+</div></header>
+<main class="wrap">
+<div class="toolbar"><div class="progress" id="progress">Progression du plan : 0 %</div><button class="reset" id="reset">Réinitialiser les coches</button></div>
+<div id="weeks"></div>
+<p class="foot">Contenu repris du PDF « 10KM 2027 ». Les séances et formulations ont été conservées ; les cases cochées sont enregistrées sur cet appareil.</p>
+</main>
+<script>
+const weeks = [{"n": 1, "phase": "Mise en canne", "month": "Janvier", "volume": "≈ 20 km", "sessions": ["Footing + muscu", "Sortie longue ≈ 13 km"]}, {"n": 2, "phase": "Mise en canne", "month": "Janvier", "volume": "≈ 26 km", "sessions": ["Footing + muscu", "Sortie longue ≈ 15 km"]}, {"n": 3, "phase": "Bloc 1", "month": "Janvier", "volume": "≈ 35 km", "sessions": ["Reprise piste accélérations courtes", "Footing + muscu", "Sortie longue ≈ 15 km"]}, {"n": 4, "phase": "Bloc 1", "month": "Janvier", "tag": "Ski", "sessions": ["Footing muscu", "Seuil bas/VMA : 5 × 200 m à 4'00/km + 5 × 30/30 à 3'30/km", "Seuil/VMA : 4 × 400 m à 4'00/km + 6 × 30/30 à 3'15/km", "Sortie longue/AS10 : 1 h 20 dont 2 × 1 000 m à 3'45/km"]}, {"n": 5, "phase": "Bloc 1", "month": "Février", "sessions": ["Footing muscu", "8 km dont 2 × 1 000 m à 3'45/km", "Seuil/VMA : 4 × 400 m à 3'50/km + 4 × 400 m à 3'10/km", "Sortie longue/AS10 : 1 h 20 dont 2 000 m à 3'45/km"]}, {"n": 6, "phase": "Récup", "month": "Février", "tag": "Clermont", "sessions": ["Footing muscu", "Footing 1 h", "EF 1 h + accélérations (3'45/4'00)"]}, {"n": 7, "phase": "Bloc 2", "month": "Février", "sessions": ["Seuil bas/VMA : 4 × 30/30 à 4'00/km + 4 × 30/30 à 3'10/km", "Footing cool 45 min", "Footing muscu", "Sortie longue/AS10 : 1 h 15 dont 2 × 500 m à 3'30/km + 1 000 m à 3'30/km"]}, {"n": 8, "phase": "Bloc 2", "month": "Février", "sessions": ["Footing muscu", "Seuil bas/VMA : 5 × 200 m à 3'50/km + 5 × 30/30 à 3'00/km", "Seuil/VMA : 4 × 400 m à 3'50/km + 6 × 30/30 à 3'15/km", "Sortie longue : 2 h dont 2 000 m à 3'45/km"]}, {"n": 9, "phase": "Bloc 2", "month": "Mars", "tag": "Bdx", "sessions": ["Footing muscu", "AS10 : 8 km dont 2 × 1 000 m à 3'30/km", "4 × 400 m à 3'50/km + 4 × 400 m à 3'00/km", "Sortie longue/AS10 : 1 h 20 dont 2 000 m à 3'30/km"]}, {"n": 10, "phase": "Bloc 2", "month": "Mars", "sessions": ["Footing muscu", "Seuil/AS10 : 2 × 1 000 m à 3'45/km + 2 000 m à 3'30/km", "Tour du périph"]}, {"n": 11, "phase": "Récup", "month": "Mars", "sessions": ["Footing", "Footing", "Sortie longue/AS10 : 1 h dont 2 500 m à 3'30/km + 1 000 m à 3'20/km"]}, {"n": 12, "phase": "Bloc 3", "month": "Mars", "tag": "Canet", "sessions": ["Footing muscu", "Seuil/VMA : 4 × 400 m à 3'50/km + 6 × 30/30 à 3'00/km", "Seuil/AS10/VMA : 400 m à 3'50/km + 2 × 400 m à 3'30/km + 4 × 200 m à 3'00/km", "Sortie longue/AS10 : 1 h 10 dont 2 000 m à 3'30/km"]}, {"n": 13, "phase": "Bloc 3", "month": "Avril", "sessions": ["Footing muscu", "AS10 : 7 × 1 000 m à 3'30/km", "Seuil/VMA : 5 × 400 m à 3'50/km + 5 × 400 m à 3'00/km", "Sortie longue/AS10 : 1 h 10 dont 3 000 m à 3'30/km"]}, {"n": 14, "phase": "Récup", "month": "Avril", "sessions": ["Footing muscu", "Seuil/AS10 : 2 × 3'50 + 2 × 2 000 m à 3'30/km", "Sortie longue"]}, {"n": 15, "phase": "Bloc 4", "month": "Avril", "sessions": ["Footing muscu", "Seuil/AS10 : 5 × 400 m à 3'50/km + 2 × 200 m à 3'00/km", "Semi Vézère — 18/04 (remplace la sortie longue)"]}, {"n": 16, "phase": "Bloc 4", "month": "Avril", "sessions": ["Footing muscu", "VMA/Seuil : 4 × (4 × 400 m) à 4'00 puis 3'50, 3'30 et 3'20/km", "Sortie longue/AS10 : 5 × 1 000 m à 3'30/km"]}, {"n": 17, "phase": "Bloc 4", "month": "Avril", "sessions": ["Footing muscu", "VMA/Seuil : 4 × (4 × 400 m) à 4'00 puis 3'50, 3'30 et 3'20/km", "Sortie longue/AS10 : 6 × 1 000 m à 3'30/km"]}, {"n": 18, "phase": "Récup", "month": "Mai", "sessions": ["AS10/VMA : 1 000 m à 3'45/km + 3 × 400 m à 3'10/km + 1 000 m à 3'35/km", "Footing muscu", "Footing 40 min", "Sortie longue : 1 h 10 dont 3 × 1 000 m à 3'30/km"]}, {"n": 19, "phase": "Récup + course", "month": "Mai", "sessions": ["Footing/AS10 : 40 min + 1 000 m à 3'30/km", "Footing 40 min", "Déblocage", "10K Brive — 15/05"]}];
+const storageKey = 'plan10km2027-checks-v1';
+let checks = {};
+try { checks = JSON.parse(localStorage.getItem(storageKey) || '{}') } catch(e) { checks = {} }
+const root = document.getElementById('weeks');
+function save(){ localStorage.setItem(storageKey, JSON.stringify(checks)); updateProgress(); }
+function updateProgress(){
+ const all = weeks.reduce((n,w)=>n+w.sessions.length,0);
+ const done = Object.values(checks).filter(Boolean).length;
+ document.getElementById('doneCount').textContent = done + '/' + all;
+ document.getElementById('progress').textContent = 'Progression du plan : ' + Math.round(done/all*100) + ' %';
+}
+weeks.forEach(w=>{
+ const d=document.createElement('details'); d.className='week'; if(w.n===1)d.open=true;
+ const summary=document.createElement('summary');
+ const month=w.month ? ' · '+w.month : '';
+ summary.innerHTML=`<div class="num">${String(w.n).padStart(2,'0')}</div><div class="wtitle"><strong>Semaine ${String(w.n).padStart(2,'0')} · ${w.phase}</strong><small>${w.tag ? w.tag+' · ' : ''}${w.volume || 'Volume non indiqué dans le PDF'}${month}</small></div><span class="pill">${w.sessions.length} séances</span><span class="chev">⌄</span>`;
+ const list=document.createElement('div'); list.className='sessions';
+ w.sessions.forEach((s,i)=>{
+  const key=`${w.n}-${i}`, label=document.createElement('label'); label.className='session';
+  const input=document.createElement('input'); input.type='checkbox'; input.checked=!!checks[key];
+  const span=document.createElement('span'); span.textContent=s;
+  if(input.checked)label.classList.add('done');
+  input.addEventListener('change',()=>{checks[key]=input.checked;label.classList.toggle('done',input.checked);save()});
+  label.append(input,span); list.append(label);
+ });
+ d.append(summary,list);root.append(d);
+});
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Effacer toutes les séances cochées ?')){checks={};save();document.querySelectorAll('.session input').forEach(x=>{x.checked=false;x.closest('.session').classList.remove('done')})}});
+updateProgress();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
